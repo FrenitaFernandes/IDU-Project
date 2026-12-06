@@ -5,21 +5,25 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js"
+    "check": "node --check server.js && node scripts/check-views.js"
   },
   "dependencies": {
+    "@babel/core": "^7.29.17",
+    "@babel/preset-react": "^7.29.17",
+    "@babel/register": "^7.29.17",
     "bcryptjs": "^2.4.3",
     "body-parser": "^1.20.2",
     "cookie-parser": "^1.4.6",
     "dotenv": "^18.0.10",
-    "ejs": "^3.1.10",
     "express": "^4.21.2",
     "express-rate-limit": "^8.0.1",
     "jsonwebtoken": "^9.0.2",
     "mongodb": "^7.9.1",
     "multer": "^1.4.5-lts.1",
     "nodemailer": "^7.0.5",
-    "pdfkit": "^0.17.1"
+    "pdfkit": "^0.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "author": "",
   "license": "ISC",

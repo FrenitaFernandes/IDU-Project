@@ -13,6 +13,7 @@ const crypto = require('crypto');
 const nodemailer = require('nodemailer');
 const rateLimit = require('express-rate-limit');
 const PDFDocument = require('pdfkit');
+const renderReactView = require('./jsx-view-engine');
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
@@ -48,7 +49,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.set('view engine', 'ejs');
+app.engine('jsx', renderReactView);
+app.set('view engine', 'jsx');
 app.set('views', path.join(__dirname, 'views'));
 
 // Rate Limiting Middleware

@@ -40,6 +40,9 @@ The application creates its MongoDB collections and required indexes on startup.
 The password reset pages need SMTP settings in `.env`; without them, reset-email
 requests report that email is not configured.
 
+Pages are rendered on the server from React JSX files in `views/`, preserving the
+existing form-based routes and layout.
+
 Admins use a dashboard to view active students and deactivate/reactivate student
 accounts without deleting their data. Resource sharing has a separate admin
 page. Resource metadata is stored in the `admindocuments` collection, while
@@ -52,5 +55,5 @@ Student accounts open the student dashboard, with shared resources on a separate
 read-only page. Admins open the admin dashboard, and faculty, dean, and SIG
 accounts open the internship report dashboard.
 
-Run `npm run check` to check the server JavaScript syntax, or
+Run `npm run check` to check the server syntax and render all JSX views, or
 `node test-db.js` to verify the configured MongoDB connection.
