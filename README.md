@@ -30,11 +30,15 @@
    list in `DEFAULT_DEPARTMENTS`, for example `Computer Science,Electronics`.
    The application creates these department records on startup.
 
-5. Start the server and open http://localhost:3000:
+5. Start development mode and open http://localhost:3000:
 
    ```powershell
-   npm start
+   npm run dev
    ```
+
+Development mode restarts the server and refreshes open browser pages when
+application code, views, or public assets change. Leave the terminal running;
+press Ctrl+C to stop it. `npm start` runs the server without file watching.
 
 The application creates its MongoDB collections and required indexes on startup.
 The password reset pages need SMTP settings in `.env`; without them, reset-email
@@ -42,6 +46,9 @@ requests report that email is not configured.
 
 Pages are rendered on the server from React JSX files in `views/`, preserving the
 existing form-based routes and layout.
+Public registration is limited to student and faculty accounts. Admin accounts
+must be created by an administrator. Registration checks email address format
+but does not send an ownership-verification email.
 
 Admins use a dashboard to view active students and deactivate/reactivate student
 accounts without deleting their data. Resource sharing has a separate admin

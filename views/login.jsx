@@ -34,15 +34,17 @@ module.exports = function Login({ error, success }) {
                             <span className="block sm:inline">{success}</span>
                         </div>
                     )}
-                    <form action="/login" method="POST" className="space-y-6">
+                    <form action="/login" method="POST" autoComplete="off" className="space-y-6">
                         <div>
                             <label htmlFor="username" className="block text-sm font-medium text-gray-700">Username</label>
-                            <input type="text" id="username" name="username" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required />
+                            <input type="text" id="username" name="username" autoComplete="off" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required />
                         </div>
                         <div className="relative">
                             <label htmlFor="password" className="block text-sm font-medium text-gray-700">Password</label>
-                            <input type="password" id="password" name="password" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required />
-                            <i className="fas fa-eye absolute top-9 right-3 cursor-pointer text-gray-400 hover:text-gray-600 transition-colors duration-200" id="togglePassword"></i>
+                            <input type="password" id="password" name="password" autoComplete="off" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required />
+                            <button type="button" id="togglePassword" aria-label="Show password" title="Show password" className="absolute top-9 right-3 cursor-pointer border-0 bg-transparent p-0 text-gray-400 hover:text-gray-600 transition-colors duration-200">
+                                <i className="fas fa-eye-slash" aria-hidden="true"></i>
+                            </button>
                         </div>
                         <div className="flex items-center justify-between">
                             <a className="text-sm text-indigo-600 hover:text-indigo-500" href="/forgot-password">Forgot Password?</a>

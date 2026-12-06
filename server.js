@@ -14,6 +14,7 @@ const nodemailer = require('nodemailer');
 const rateLimit = require('express-rate-limit');
 const PDFDocument = require('pdfkit');
 const renderReactView = require('./jsx-view-engine');
+const isValidEmail = require('./email-validation');
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
@@ -21,6 +22,7 @@ const SECRET_KEY = process.env.JWT_SECRET
     || (process.env.NODE_ENV === 'production' ? null : crypto.randomBytes(32).toString('hex'));
 const requiredDocs = ['internship_letter', 'proforma', 'monthly_report', 'final_report', 'certificate'];
 const reportRoles = ['dean', 'sig', 'faculty'];
+const registrationRoles = ['student', 'faculty'];
 const mongoClient = new MongoClient(
     process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://127.0.0.1:27017',
     { serverSelectionTimeoutMS: 5000 }
@@ -44,6 +46,9 @@ const transporter = process.env.SMTP_USER && process.env.SMTP_PASS
     : null;
 
 // Middleware
+if (process.env.NODE_ENV === 'development') {
+    app.use(require('connect-livereload')());
+}
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -221,14 +226,21 @@ app.get('/register', async (req, res) => {
 // User registration
 app.post('/register', async (req, res) => {
     const { username, password, email, role, name, department_id, reg_number } = req.body;
-    const allowedRoles = ['student', 'dean', 'admin', 'sig', 'faculty'];
+    const emailAddress = typeof email === 'string' ? email.trim() : '';
     let departments = [];
     let insertedUserId;
     try {
         departments = await getDepartments();
-        if (!username || !password || !role || !email || !allowedRoles.includes(role)) {
+        if (!username || !password || !role || !emailAddress || !registrationRoles.includes(role)) {
             return res.status(400).render('register', {
                 error: 'Please fill out all required fields and choose a valid role.',
+                departments
+            });
+        }
+
+        if (!isValidEmail(emailAddress)) {
+            return res.status(400).render('register', {
+                error: 'Enter a valid email address.',
                 departments
             });
         }
@@ -256,7 +268,7 @@ app.post('/register', async (req, res) => {
             username,
             password: hashedPassword,
             role,
-            email,
+            email: emailAddress,
             isActive: true
         });
         insertedUserId = userResult.insertedId;
@@ -674,6 +686,40 @@ app.get(
         } catch (err) {
             console.error('Resource view error:', err);
             res.status(500).send('Could not open the resource.');
+        }
+    }
+);
+
+app.get(
+    '/resources/:id/download',
+    authenticateToken,
+    authorizeRole(['student', 'admin', ...reportRoles]),
+    async (req, res) => {
+        const resourceId = asObjectId(req.params.id);
+        if (!resourceId) return res.status(404).send('Resource not found.');
+
+        try {
+            const resource = await collection('admindocuments').findOne({ _id: resourceId });
+            const resourcePath = resource && getUploadPath(resource.filePath);
+            if (!resourcePath || !fs.existsSync(resourcePath)) {
+                return res.status(404).send('Resource file not found.');
+            }
+
+            res.download(
+                resourcePath,
+                resource.fileName || path.basename(resourcePath),
+                err => {
+                    if (err) {
+                        console.error('Resource download error:', err);
+                        if (!res.headersSent) {
+                            res.status(500).send('Could not download the resource.');
+                        }
+                    }
+                }
+            );
+        } catch (err) {
+            console.error('Resource download error:', err);
+            res.status(500).send('Could not download the resource.');
         }
     }
 );

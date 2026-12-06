@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "dev": "cross-env NODE_ENV=development concurrently -k -n app,reload \"nodemon --watch server.js --watch email-validation.js --watch jsx-view-engine.js --watch views --ext js,jsx server.js\" \"node scripts/watch-assets.js\"",
     "check": "node --check server.js && node scripts/check-views.js"
   },
   "dependencies": {
@@ -27,5 +28,12 @@
   },
   "author": "",
   "license": "ISC",
-  "keywords": []
+  "keywords": [],
+  "devDependencies": {
+    "concurrently": "^9.2.5",
+    "connect-livereload": "^0.6.1",
+    "cross-env": "^10.1.0",
+    "livereload": "^0.10.3",
+    "nodemon": "^3.1.14"
+  }
 }

@@ -1,10 +1,20 @@
 const togglePassword = document.querySelector('#togglePassword');
 const password = document.querySelector('#password');
+const passwordIcon = togglePassword ? togglePassword.querySelector('i') : null;
 
-if (togglePassword && password) {
+if (togglePassword && password && passwordIcon) {
+    const updatePasswordVisibility = () => {
+        const isVisible = password.type === 'text';
+        passwordIcon.classList.toggle('fa-eye', isVisible);
+        passwordIcon.classList.toggle('fa-eye-slash', !isVisible);
+        togglePassword.setAttribute('aria-label', isVisible ? 'Hide password' : 'Show password');
+        togglePassword.setAttribute('title', isVisible ? 'Hide password' : 'Show password');
+    };
+
     togglePassword.addEventListener('click', () => {
-        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
-        password.setAttribute('type', type);
-        togglePassword.classList.toggle('fa-eye-slash');
+        password.type = password.type === 'password' ? 'text' : 'password';
+        updatePasswordVisibility();
     });
+
+    updatePasswordVisibility();
 }

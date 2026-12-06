@@ -42,9 +42,14 @@ module.exports = function StudentResources({ studentName, resources = [] }) {
                                     <h2 className="text-xl font-semibold text-gray-800">{resource.documentType || resource.title || 'Shared resource'}</h2>
                                     <p className="mt-2 break-words text-sm text-gray-600">{resource.description || ''}</p>
                                     <p className="mt-2 break-words text-xs text-gray-500">{resource.fileName || ''}</p>
-                                    <a href={`/resources/${resource._id}`} target="_blank" rel="noopener" className="mt-auto inline-block w-full rounded-lg bg-indigo-600 px-4 py-2 mt-5 font-semibold text-white hover:bg-indigo-700">
-                                        <i className="fas fa-eye mr-2"></i>View resource
-                                    </a>
+                                    <div className="mt-auto flex w-full flex-col gap-2 pt-5">
+                                        <a href={`/resources/${resource._id}`} target="_blank" rel="noopener" className="inline-block w-full rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700">
+                                            <i className="fas fa-eye mr-2"></i>View resource
+                                        </a>
+                                        <a href={`/resources/${resource._id}/download`} download className="inline-block w-full rounded-lg bg-green-600 px-4 py-2 font-semibold text-white hover:bg-green-700">
+                                            <i className="fas fa-download mr-2"></i>Download resource
+                                        </a>
+                                    </div>
                                 </article>
                             ))}
                         </div>
