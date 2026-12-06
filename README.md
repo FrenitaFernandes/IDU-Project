@@ -1,0 +1,56 @@
+# Internship Management System
+
+## Requirements
+
+- Node.js 20 or newer
+- A reachable MongoDB instance (local MongoDB or MongoDB Atlas)
+
+## Run locally on Windows
+
+1. Install dependencies:
+
+   ```powershell
+   npm install
+   ```
+
+2. Create your local configuration:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+3. Edit `.env` and set `MONGODB_URI` (or `MONGO_URI`) to your MongoDB connection
+   string. Replace `JWT_SECRET` with a private random value. To generate one:
+
+   ```powershell
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+
+4. Add the departments shown in the student registration form as a comma-separated
+   list in `DEFAULT_DEPARTMENTS`, for example `Computer Science,Electronics`.
+   The application creates these department records on startup.
+
+5. Start the server and open http://localhost:3000:
+
+   ```powershell
+   npm start
+   ```
+
+The application creates its MongoDB collections and required indexes on startup.
+The password reset pages need SMTP settings in `.env`; without them, reset-email
+requests report that email is not configured.
+
+Admins use a dashboard to view active students and deactivate/reactivate student
+accounts without deleting their data. Resource sharing has a separate admin
+page. Resource metadata is stored in the `admindocuments` collection, while
+uploaded files are stored in the local `uploads` directory. Keep that directory
+with the application so students can open the resources. Resources whose files
+are missing are hidden from students and can be removed from the admin resource
+page.
+
+Student accounts open the student dashboard, with shared resources on a separate
+read-only page. Admins open the admin dashboard, and faculty, dean, and SIG
+accounts open the internship report dashboard.
+
+Run `npm run check` to check the server JavaScript syntax, or
+`node test-db.js` to verify the configured MongoDB connection.

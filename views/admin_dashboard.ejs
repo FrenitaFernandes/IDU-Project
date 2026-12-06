@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-100 p-4 text-slate-800 sm:p-8">
+    <main class="mx-auto max-w-7xl space-y-8">
+        <header class="flex flex-col gap-4 rounded-xl bg-white p-6 shadow sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold">Admin Dashboard</h1>
+                <p class="mt-1 text-slate-600">View student accounts and manage shared learning resources.</p>
+            </div>
+            <nav class="flex flex-wrap gap-3">
+                <a href="/admin/resources" class="rounded-lg bg-indigo-600 px-4 py-2 text-center font-semibold text-white hover:bg-indigo-700">
+                    Resource sharing
+                </a>
+                <a href="/logout" class="rounded-lg bg-red-600 px-4 py-2 text-center font-semibold text-white hover:bg-red-700">
+                    Logout
+                </a>
+            </nav>
+        </header>
+
+        <section class="rounded-xl bg-white p-6 shadow">
+            <div class="mb-5">
+                <h2 class="text-2xl font-bold">Active students</h2>
+                <p class="mt-1 text-slate-600">Deactivating an account preserves its data and prevents login.</p>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-sm font-semibold">Name</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold">Registration number</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold">Department</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold">Username</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold">Email</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <% if (students.length) { %>
+                            <% students.forEach(student => { %>
+                                <tr>
+                                    <td class="px-4 py-3"><%= student.name || '-' %></td>
+                                    <td class="px-4 py-3"><%= student.regNumber || '-' %></td>
+                                    <td class="px-4 py-3"><%= student.departmentName %></td>
+                                    <td class="px-4 py-3"><%= student.username || '-' %></td>
+                                    <td class="px-4 py-3"><%= student.email || '-' %></td>
+                                    <td class="px-4 py-3">
+                                        <form action="/admin/students/<%= student.id %>/deactivate" method="POST"
+                                            onsubmit="return confirm('Deactivate this student account? Their data and submitted documents will be kept.');">
+                                            <button type="submit" class="rounded bg-amber-100 px-3 py-1 font-semibold text-amber-800 hover:bg-amber-200">
+                                                Deactivate
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <tr><td colspan="6" class="px-4 py-5 text-center text-slate-500">No active student records found.</td></tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <details class="rounded-xl bg-white p-6 shadow">
+            <summary class="cursor-pointer text-xl font-bold">
+                Inactive student accounts (<%= inactiveStudents.length %>)
+            </summary>
+            <p class="mb-4 mt-2 text-slate-600">These accounts and their documents are preserved. Reactivate to allow login again.</p>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-sm font-semibold">Name</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold">Registration number</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold">Department</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold">Username</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <% if (inactiveStudents.length) { %>
+                            <% inactiveStudents.forEach(student => { %>
+                                <tr>
+                                    <td class="px-4 py-3"><%= student.name || '-' %></td>
+                                    <td class="px-4 py-3"><%= student.regNumber || '-' %></td>
+                                    <td class="px-4 py-3"><%= student.departmentName %></td>
+                                    <td class="px-4 py-3"><%= student.username || '-' %></td>
+                                    <td class="px-4 py-3">
+                                        <form action="/admin/students/<%= student.id %>/reactivate" method="POST">
+                                            <button type="submit" class="rounded bg-green-100 px-3 py-1 font-semibold text-green-800 hover:bg-green-200">
+                                                Reactivate
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <tr><td colspan="5" class="px-4 py-5 text-center text-slate-500">No inactive student accounts.</td></tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    </main>
+</body>
+
+</html>
